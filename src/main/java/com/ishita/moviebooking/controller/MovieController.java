@@ -5,9 +5,10 @@ import com.ishita.moviebooking.entity.Movie;
 import com.ishita.moviebooking.service.MovieService;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.CrossOrigin;
 
 import java.util.List;
-
+@CrossOrigin(origins = "http://localhost:5173")
 @RestController
 @RequestMapping("/api/movies")
 public class MovieController {

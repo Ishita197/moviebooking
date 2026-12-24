@@ -7,9 +7,10 @@ import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
 
 import java.util.List;
-
+@CrossOrigin(origins = "http://localhost:5173")
 @RestController
 @RequestMapping("/api/seats")
 public class SeatController {
@@ -24,7 +25,14 @@ public class SeatController {
     public List<Seat> getSeatsByShow(@PathVariable Long showId) {
         return seatService.getSeatsByShow(showId);
     }
+    @PostMapping("/generate/{showId}")
+    public ResponseEntity<List<Seat>> generateSeats(
+            @PathVariable Long showId) {
 
+        List<Seat> seats = seatService.generateSeats(showId);
+
+        return ResponseEntity.ok(seats);
+    }
     @PostMapping
     public ResponseEntity<?> addSeat(@Valid @RequestBody Seat seat) {
         try {
